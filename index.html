@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Sultan Domino 2026 - Warisan Indonesia</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@900&family=Poppins:wght@400;700;900&display=swap');
+        
+        body {
+            background-color: #1a0202;
+            color: white;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .font-sultan { font-family: 'Cinzel', serif; }
+        
+        /* 热情印尼：动态旋转 Batik 底纹 */
+        .batik-dynamic {
+            position: absolute;
+            inset: -50%;
+            z-index: 1;
+            animation: rotateBatik 300s linear infinite;
+            pointer-events: none;
+            opacity: 0.18;
+            background-repeat: repeat;
+        }
+
+        .golden-shimmer {
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            background: linear-gradient(135deg, 
+                transparent 0%, 
+                rgba(251, 191, 36, 0.08) 45%, 
+                rgba(251, 191, 36, 0.15) 50%, 
+                rgba(251, 191, 36, 0.08) 55%, 
+                transparent 100%);
+            background-size: 300% 300%;
+            animation: shimmerMove 12s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes rotateBatik {
+            from { transform: rotate(0deg) scale(1); }
+            to { transform: rotate(360deg) scale(1); }
+        }
+
+        @keyframes shimmerMove {
+            0% { background-position: -100% -100%; }
+            100% { background-position: 100% 100%; }
+        }
+
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* 极致奢华金色滚动条 - 解决滑动看牌问题 */
+        .sultan-scrollbar::-webkit-scrollbar {
+            height: 4px;
+        }
+        .sultan-scrollbar::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 10px;
+        }
+        .sultan-scrollbar::-webkit-scrollbar-thumb {
+            background: linear-gradient(90deg, #b8860b, #fbbf24, #b8860b);
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(251, 191, 36, 0.8);
+        }
+
+        .btn-sultan {
+            background: linear-gradient(180deg, #fbbf24 0%, #d97706 100%);
+            box-shadow: 0 4px 0 #78350f, 0 8px 20px rgba(0,0,0,0.6);
+            transition: all 0.1s;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        .btn-sultan:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #78350f, 0 4px 10px rgba(0,0,0,0.6);
+        }
+        
+        .board-gradient {
+            background: radial-gradient(circle at center, #3d0d0d 0%, #0a0101 100%);
+        }
+
+        .gold-glow {
+            text-shadow: 0 0 12px rgba(251, 191, 36, 0.9);
+        }
+
+        .lang-btn-active {
+            background: linear-gradient(180deg, #fbbf24 0%, #d97706 100%);
+            color: #450a0a;
+            box-shadow: 0 0 12px rgba(251, 191, 36, 0.7);
+        }
+        
+        @keyframes gold-shine {
+            0% { transform: translateX(-200%); }
+            100% { transform: translateX(200%); }
+        }
+        .animate-shine {
+            animation: gold-shine 3s infinite linear;
+        }
+
+        /* 牌堆卡片层叠感 */
+        .card-stack {
+            perspective: 1000px;
+        }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.4",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+    "react/": "https://esm.sh/react@^19.2.4/",
+    "@google/genai": "https://esm.sh/@google/genai@^1.40.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body class="h-screen flex items-center justify-center">
+    <div id="root" class="w-full h-full max-w-md mx-auto relative overflow-hidden shadow-2xl bg-[#1a0202]"></div>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>
